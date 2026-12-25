@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Котельная 64 кВт, каскад и 5 контуров — ZODPRO 3D</title>
+<meta name="description" content="Kotelnyani ichidan ko'ring: jihozni bosing, trubalarni yoriting, suv oqimini kuzating. Интерактивная 3D-модель котельной.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Котельная 64 кВт, каскад и 5 контуров — ZODPRO 3D">
+<meta property="og:description" content="Kotelnyani ichidan ko'ring: jihozni bosing, trubalarni yoriting, suv oqimini kuzating. Интерактивная 3D-модель котельной.">
+<meta property="og:url" content="https://bekzod131313.github.io/Zodpro/kotelnaya3/">
+<meta property="og:image" content="https://bekzod131313.github.io/Zodpro/kotelnaya3/preview.jpg?v=78fdf13073">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{--ink:#eef3f8;--dim:#9db0c4;--bg:#0b1626d9;--line:#ffffff1f;--lime:#c8ee33;--safe-b:env(safe-area-inset-bottom);--safe-t:env(safe-area-inset-top)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:#0a0f17;color:var(--ink);font:15px/1.4 Inter,"Segoe UI",Roboto,system-ui,sans-serif}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+canvas#c.drag{cursor:grabbing}canvas#c.hit{cursor:pointer}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+button:focus-visible,input:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+.p{background:var(--bg);border:1px solid var(--line);border-radius:12px}
+#top{position:fixed;left:calc(14px + env(safe-area-inset-left));top:calc(14px + var(--safe-t));display:flex;align-items:center;gap:10px;height:46px}
+#logo{display:flex;align-items:center;height:46px;padding:0 15px}#logo svg{height:17px;display:block}
+#top button.p{height:46px;padding:0 14px}
+#tile{display:flex;gap:2px;height:46px;padding:0 5px;align-items:center}#tile button{width:40px;height:40px;display:grid;place-items:center}
+#tile i{width:26px;height:26px;border-radius:6px;border:1px solid #ffffff55}#tile button[aria-pressed=true] i{outline:2px solid var(--lime);outline-offset:2px}
+#bar{position:fixed;left:50%;bottom:calc(14px + var(--safe-b));transform:translateX(-50%);display:flex;max-width:calc(100vw - 20px);overflow-x:auto;scrollbar-width:none}
+#bar::-webkit-scrollbar{display:none}
+#bar button{display:flex;align-items:center;gap:8px;min-height:46px;padding:0 15px;white-space:nowrap;color:var(--dim);flex:none}#bar button+button{border-left:1px solid var(--line)}
+#bar button[aria-pressed=true]{color:var(--ink)}#bar i{width:9px;height:9px;border-radius:50%;background:#46566a}#bar button[aria-pressed=true] i{background:var(--c,var(--lime));box-shadow:0 0 9px var(--c,var(--lime))}
+#card{position:fixed;right:calc(14px + env(safe-area-inset-right));top:calc(14px + var(--safe-t));width:min(340px,calc(100vw - 28px));padding:15px 17px 13px}
+#card[hidden],#eq[hidden],#lamp[hidden]{display:none}
+#card h2{margin:0 36px 1px 0;font-size:17px;line-height:1.3;font-weight:600}#card p{margin:0;color:var(--dim)}
+#card dl{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;margin:11px 0 0}#card dt{color:var(--dim)}#card dd{margin:0;text-align:right;overflow-wrap:anywhere}
+#card footer{display:flex;justify-content:space-between;align-items:center;margin-top:12px;color:var(--dim);font-size:13px}
+#card footer button{min-height:36px;padding:0 13px;border-radius:9px;background:var(--lime);color:#0b1626;font-weight:600}
+.pos{display:inline-grid;place-items:center;min-width:26px;height:22px;padding:0 6px;margin-right:8px;border-radius:7px;background:var(--lime);color:#0b1626;font-size:13px;font-weight:700;vertical-align:2px}
+.md{display:flex;gap:6px;margin-top:12px}.md button{flex:1;min-height:40px;padding:0 6px;border-radius:9px;border:1px solid var(--line);font-size:13px}.md button[aria-pressed=true]{background:var(--ink);color:#0b1626;font-weight:600}
+.x{position:absolute;right:4px;top:4px;width:44px;height:44px;font-size:21px;color:var(--dim)}
+#eq{position:fixed;left:calc(14px + env(safe-area-inset-left));top:calc(70px + var(--safe-t));bottom:calc(76px + var(--safe-b));width:min(330px,calc(100vw - 28px));display:flex;flex-direction:column;padding:12px 0 6px}
+#eq h3{margin:0 16px 8px;font-size:15px;font-weight:600}#eq .sys{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 12px;border-bottom:1px solid var(--line)}
+#eq .sys button{display:flex;align-items:center;gap:7px;min-height:32px;padding:0 10px;border-radius:9px;border:1px solid var(--line);font-size:13px}#eq .sys i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+#eq .sys button[aria-pressed=true]{background:var(--c);color:#0b1626;border-color:var(--c);font-weight:600}#eq .sys button[aria-pressed=true] i{background:#0b1626}
+#eq ul{list-style:none;margin:0;padding:6px 8px;overflow-y:auto;flex:1;overscroll-behavior:contain}#eq li button{display:flex;align-items:center;width:100%;min-height:40px;padding:4px 8px;border-radius:9px;text-align:left}#eq li button:hover{background:#ffffff12}
+#lamp{position:fixed;left:50%;bottom:calc(72px + var(--safe-b));transform:translateX(-50%);width:min(430px,calc(100vw - 24px));max-height:calc(100vh - 160px);overflow:auto;padding:14px 16px 10px}
+#lamp section+section{border-top:1px solid var(--line);margin-top:10px;padding-top:12px}#lamp h3{display:flex;justify-content:space-between;margin:0;font-size:15px;font-weight:600}#lamp output{color:var(--dim);font-weight:400;font-variant-numeric:tabular-nums}
+#lamp input[type=range]{width:100%;height:34px;margin:0;accent-color:var(--lime);touch-action:none}
+.sw{display:flex;flex-wrap:wrap;gap:4px}.sw button,.sw label{position:relative;width:38px;height:38px;display:grid;place-items:center;cursor:pointer}
+.sw button::after,.sw label::after{content:"";width:25px;height:25px;border-radius:50%;background:var(--s);border:1px solid #ffffff66}.sw button[aria-pressed=true]::after{outline:2px solid var(--ink);outline-offset:2px}
+.sw label::after{background:conic-gradient(red,#ff0,#0f0,#0ff,#00f,#f0f,red)}.sw input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+#lamp footer{display:flex;justify-content:space-between;margin-top:6px}#lamp footer button{min-height:44px;color:var(--dim)}#lamp footer button:last-child{color:var(--lime);font-weight:600}
+#tip{position:fixed;left:50%;top:22%;transform:translateX(-50%);width:max-content;max-width:min(560px,calc(100vw - 32px));padding:12px 17px;text-align:center;pointer-events:none;transition:opacity .4s}
+#zoom{position:fixed;right:calc(14px + env(safe-area-inset-right));bottom:calc(76px + var(--safe-b));display:flex;flex-direction:column;overflow:hidden}
+#zoom button{width:48px;height:44px;font-size:20px}#zoom #zv{font-size:13px;height:32px;border-block:1px solid var(--line);color:var(--dim)}
+#joy{position:fixed;left:calc(22px + env(safe-area-inset-left));bottom:calc(84px + var(--safe-b));width:116px;height:116px;border-radius:50%;border:1px solid #ffffff47;background:#0b162661;touch-action:none;display:none}
+#joy b{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px;border-radius:50%;background:#ffffff33;border:1px solid #ffffff66}
+@media (pointer:coarse){#joy{display:block}#zoom{display:none}}
+#load{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:18px;background:#0b1626;transition:opacity .6s;z-index:9}#load svg{height:34px}#load div{width:220px;height:3px;border-radius:2px;background:#ffffff1f;overflow:hidden}#load div i{display:block;height:100%;width:0;background:var(--lime);transition:width .15s}#load span{color:var(--dim);font-size:14px}
+@media (max-width:1000px){#bar button{padding:0 11px;gap:6px;font-size:14px}}
+@media (max-width:640px){#bar button{padding:0 12px}#logo{padding:0 12px}#logo svg{height:14px}#top{left:12px;right:12px;height:auto;flex-wrap:wrap;gap:7px}#lng{margin-left:auto}#tile{order:9}#card{top:calc(120px + var(--safe-t));right:12px;left:12px;width:auto}#eq{left:12px;top:calc(68px + var(--safe-t))}.menu #joy,.menu #card,.menu #tile{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Трёхмерная котельная"></canvas>
+<div id="top"><div id="logo" class="p"><svg viewBox="63.36 67.97 468.62 52.37" aria-label="ZODPRO"><path fill="#c8ee33" fill-rule="evenodd" d="M513.67,119.84 L476.17,119.75 L471.19,118.17 L465.33,114.24 L463.02,110.50 L461.89,103.17 L462.11,81.50 L464.53,75.67 L470.11,70.33 L476.17,68.52 L515.33,67.97 L527.50,72.54 L530.53,76.67 L531.80,81.50 L531.98,103.33 L530.86,110.33 L526.83,115.85 L519.55,119.17 L513.67,119.84Z M316.17,120.03 L308.17,120.06 L306.12,118.17 L306.60,97.33 L308.98,93.00 L313.83,91.46 L357.33,91.34 L360.93,88.17 L361.16,82.50 L359.92,80.33 L356.00,79.14 L308.33,78.75 L306.11,76.83 L306.86,69.50 L310.67,68.27 L358.50,68.44 L366.33,70.49 L370.83,74.49 L372.60,78.33 L372.56,89.50 L370.91,95.00 L367.33,98.63 L357.00,101.93 L319.83,102.23 L318.65,104.50 L318.41,117.50 L316.17,120.03Z M444.00,120.00 L437.17,118.66 L428.95,110.50 L423.83,103.42 L417.50,101.25 L397.33,101.84 L395.61,104.83 L395.26,118.83 L392.50,119.88 L384.50,119.48 L383.59,102.33 L384.03,94.83 L385.50,92.79 L392.00,91.32 L435.33,91.04 L438.07,89.67 L439.19,86.17 L438.22,81.00 L434.17,79.03 L384.67,78.78 L383.52,76.67 L384.33,68.95 L436.17,68.42 L441.33,69.43 L446.67,72.15 L450.64,79.00 L450.06,91.50 L446.83,97.44 L437.45,102.67 L443.33,111.50 L447.77,116.00 L447.66,119.33 L444.00,120.00Z M127.33,120.34 L64.66,120.00 L63.57,113.67 L65.00,110.77 L103.50,85.12 L107.99,80.50 L105.17,79.57 L64.67,79.48 L63.36,77.33 L64.17,69.31 L110.00,68.64 L129.98,69.50 L131.46,73.17 L130.30,78.83 L97.17,99.93 L95.00,102.61 L89.99,104.83 L86.95,108.50 L90.00,109.56 L129.17,109.64 L131.35,111.83 L131.29,116.33 L130.00,119.45 L127.33,120.34Z M174.50,120.33 L153.83,119.70 L144.51,114.17 L141.28,105.50 L141.58,81.67 L144.41,75.17 L151.33,70.21 L161.33,68.82 L195.17,68.59 L207.00,72.61 L210.47,77.33 L211.78,81.50 L211.98,101.17 L210.70,111.50 L207.17,115.91 L198.67,119.75 L174.50,120.33Z M239.00,120.33 L225.83,120.11 L224.30,119.17 L224.80,88.00 L233.17,87.20 L235.70,88.50 L236.23,104.00 L236.97,108.00 L238.50,109.56 L273.00,109.22 L277.67,107.56 L279.60,104.67 L279.79,88.17 L278.71,81.33 L275.83,79.93 L225.50,79.74 L224.02,77.50 L224.83,69.52 L275.33,68.58 L280.50,69.65 L287.81,73.67 L291.65,81.17 L291.96,103.00 L290.67,110.83 L287.33,115.50 L280.83,119.02 L276.33,120.09 L239.00,120.33Z M513.20,108.83 L518.00,107.35 L520.04,104.50 L520.06,87.33 L518.50,80.55 L510.50,79.40 L482.00,79.39 L475.17,80.74 L474.22,102.83 L476.57,107.50 L480.33,108.70 L513.20,108.83Z M191.72,109.17 L197.33,108.24 L199.92,105.17 L199.96,85.67 L198.50,80.54 L162.00,79.87 L154.72,80.67 L153.41,105.00 L154.67,107.75 L161.33,109.26 L191.72,109.17Z"/></svg></div><button id="menu" class="p" aria-expanded="false">Оборудование</button><div id="tile" class="p" role="group" aria-label="Плитка"></div><button id="lng" class="p" aria-label="Til / Язык">UZ</button></div>
+<aside id="eq" class="p" hidden><button class="x" aria-label="Закрыть">×</button><h3></h3><div class="sys"></div><ul></ul></aside>
+<div id="tip" class="p" style="opacity:0"></div>
+<aside id="card" class="p" hidden aria-live="polite"><button class="x" aria-label="Закрыть">×</button><h2></h2><p></p><dl></dl><footer><span></span><button></button></footer></aside>
+<div id="joy" aria-hidden="true"><b></b></div>
+<div id="zoom" class="p" role="group" aria-label="Приближение"><button id="zi" aria-label="Приблизить">+</button><button id="zv">×1,0</button><button id="zo" aria-label="Отдалить">−</button></div>
+<aside id="lamp" class="p" hidden></aside>
+<nav id="bar" class="p"></nav>
+<div id="load"><svg viewBox="63.36 67.97 468.62 52.37" aria-label="ZODPRO"><path fill="#c8ee33" fill-rule="evenodd" d="M513.67,119.84 L476.17,119.75 L471.19,118.17 L465.33,114.24 L463.02,110.50 L461.89,103.17 L462.11,81.50 L464.53,75.67 L470.11,70.33 L476.17,68.52 L515.33,67.97 L527.50,72.54 L530.53,76.67 L531.80,81.50 L531.98,103.33 L530.86,110.33 L526.83,115.85 L519.55,119.17 L513.67,119.84Z M316.17,120.03 L308.17,120.06 L306.12,118.17 L306.60,97.33 L308.98,93.00 L313.83,91.46 L357.33,91.34 L360.93,88.17 L361.16,82.50 L359.92,80.33 L356.00,79.14 L308.33,78.75 L306.11,76.83 L306.86,69.50 L310.67,68.27 L358.50,68.44 L366.33,70.49 L370.83,74.49 L372.60,78.33 L372.56,89.50 L370.91,95.00 L367.33,98.63 L357.00,101.93 L319.83,102.23 L318.65,104.50 L318.41,117.50 L316.17,120.03Z M444.00,120.00 L437.17,118.66 L428.95,110.50 L423.83,103.42 L417.50,101.25 L397.33,101.84 L395.61,104.83 L395.26,118.83 L392.50,119.88 L384.50,119.48 L383.59,102.33 L384.03,94.83 L385.50,92.79 L392.00,91.32 L435.33,91.04 L438.07,89.67 L439.19,86.17 L438.22,81.00 L434.17,79.03 L384.67,78.78 L383.52,76.67 L384.33,68.95 L436.17,68.42 L441.33,69.43 L446.67,72.15 L450.64,79.00 L450.06,91.50 L446.83,97.44 L437.45,102.67 L443.33,111.50 L447.77,116.00 L447.66,119.33 L444.00,120.00Z M127.33,120.34 L64.66,120.00 L63.57,113.67 L65.00,110.77 L103.50,85.12 L107.99,80.50 L105.17,79.57 L64.67,79.48 L63.36,77.33 L64.17,69.31 L110.00,68.64 L129.98,69.50 L131.46,73.17 L130.30,78.83 L97.17,99.93 L95.00,102.61 L89.99,104.83 L86.95,108.50 L90.00,109.56 L129.17,109.64 L131.35,111.83 L131.29,116.33 L130.00,119.45 L127.33,120.34Z M174.50,120.33 L153.83,119.70 L144.51,114.17 L141.28,105.50 L141.58,81.67 L144.41,75.17 L151.33,70.21 L161.33,68.82 L195.17,68.59 L207.00,72.61 L210.47,77.33 L211.78,81.50 L211.98,101.17 L210.70,111.50 L207.17,115.91 L198.67,119.75 L174.50,120.33Z M239.00,120.33 L225.83,120.11 L224.30,119.17 L224.80,88.00 L233.17,87.20 L235.70,88.50 L236.23,104.00 L236.97,108.00 L238.50,109.56 L273.00,109.22 L277.67,107.56 L279.60,104.67 L279.79,88.17 L278.71,81.33 L275.83,79.93 L225.50,79.74 L224.02,77.50 L224.83,69.52 L275.33,68.58 L280.50,69.65 L287.81,73.67 L291.65,81.17 L291.96,103.00 L290.67,110.83 L287.33,115.50 L280.83,119.02 L276.33,120.09 L239.00,120.33Z M513.20,108.83 L518.00,107.35 L520.04,104.50 L520.06,87.33 L518.50,80.55 L510.50,79.40 L482.00,79.39 L475.17,80.74 L474.22,102.83 L476.57,107.50 L480.33,108.70 L513.20,108.83Z M191.72,109.17 L197.33,108.24 L199.92,105.17 L199.96,85.67 L198.50,80.54 L162.00,79.87 L154.72,80.67 L153.41,105.00 L154.67,107.75 L161.33,109.26 L191.72,109.17Z"/></svg><div><i></i></div><span>Загрузка котельной</span></div>
+<script type="module" src="./app.js?v=78fdf13073" onerror="document.querySelector('#load span').textContent='Не удалось загрузить страницу. Проверьте интернет и обновите.'"></script>
+</body>
+</html>
